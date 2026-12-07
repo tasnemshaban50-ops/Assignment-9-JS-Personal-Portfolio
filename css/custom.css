@@ -1,0 +1,82 @@
+/* =========================================================
+   custom.css — الحالات (states) اللي الـ JavaScript بيضيفها
+   الستايل الأساسي للتصميم في css/style.css (ملف الـ template نفسه).
+   هنا بس بنعرّف شكل العنصر لما يبقى "مفعّل" أو "مخفي".
+   الملف ده بيتحمّل بعد style.css عشان ياخد الأولوية.
+   ========================================================= */
+
+/* ---------- 3) Portfolio Tabs ---------- */
+.portfolio-item {
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+.portfolio-item.is-fading {
+  opacity: 0;
+  transform: scale(0.96);
+}
+.portfolio-item.is-hidden {
+  display: none !important;
+}
+
+/* التاب المختار: نفس تدرج ألوان الموقع */
+.portfolio-filter.is-active {
+  background-image: linear-gradient(to right, var(--color-primary), var(--color-secondary));
+  color: #ffffff;
+  border-color: transparent;
+  box-shadow: 0 10px 15px -3px color-mix(in srgb, var(--color-primary) 45%, transparent);
+}
+
+/* ---------- 4) Testimonials Carousel ---------- */
+.carousel-indicator {
+  background-color: #94a3b8; /* slate-400 */
+  transition: transform 0.3s ease, background-color 0.3s ease;
+}
+.dark .carousel-indicator {
+  background-color: #475569; /* slate-600 */
+}
+.carousel-indicator.is-active {
+  background-color: var(--color-accent);
+  transform: scale(1.35);
+}
+
+/* ---------- 5) Settings Sidebar ---------- */
+.theme-swatch {
+  border: 2px solid #e2e8f0; /* slate-200 */
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  padding: 0;
+}
+.dark .theme-swatch {
+  border-color: #334155; /* slate-700 */
+}
+.theme-swatch:hover {
+  transform: scale(1.1);
+}
+.theme-swatch.is-active {
+  box-shadow: 0 0 0 2px #ffffff, 0 0 0 4px var(--color-primary);
+}
+.dark .theme-swatch.is-active {
+  box-shadow: 0 0 0 2px #0f172a, 0 0 0 4px var(--color-primary);
+}
+
+/* الخط المختار: إطار بلون الموقع + علامة صح */
+.font-option.is-active {
+  border-color: var(--color-primary);
+  background-color: color-mix(in srgb, var(--color-primary) 8%, transparent);
+}
+.font-option.is-active > div:last-child {
+  opacity: 1;
+}
+
+/* ---------- 7) بونص: بوب-أب نجاح الفورم ---------- */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+.animate-fade-in {
+  animation: fadeIn 0.25s ease-out both;
+}
